@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahiru Okita | Portfolio</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #111111;
+            --sub: #767676;
+            --border: #e5e5e5;
+            --accent: #000000;
+            --radius-round: 50%;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            letter-spacing: 0.02em;
+            overflow-x: hidden;
+        }
+
+        /* アニメーション用の初期状態 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ナビゲーション */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* ヒーローセクション */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .hero-concept {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--sub);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .concept-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text);
+            border-radius: var(--radius-round);
+        }
+
+        .hero-title {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+            margin-bottom: 2rem;
+            max-width: 900px;
+        }
+
+        /* メインコンテンツ枠 */
+        main {
+            padding: 0 10%;
+        }
+
+        section {
+            padding: 120px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .section-number {
+            font-size: 0.9rem;
+            color: var(--sub);
+            font-family: monospace;
+        }
+
+        /* プロジェクトグリッド */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            padding: 3rem 2.5rem;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 280px;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.02);
+        }
+
+        .project-meta {
+            font-size: 0.75rem;
+            color: var(--sub);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .project-card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.5rem 0;
+            letter-spacing: -0.01em;
+        }
+
+        /* モーダルウィンドウ */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 1000;
+            display: none;
+            overflow-y: auto;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.open {
+            display: block;
+            opacity: 1;
+        }
+
+        .modal-wrapper {
+            max-width: 800px;
+            margin: 120px auto;
+            padding: 0 40px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: fixed;
+            top: 40px;
+            right: 5%;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border: 1px solid var(--text);
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .modal-body h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 1rem 0 2rem 0;
+        }
+
+        .modal-summary {
+            font-size: 1.25rem;
+            color: var(--text);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .modal-spec h4 {
+            font-size: 0.75rem;
+            color: var(--sub);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-spec p {
+            font-size: 0.95rem;
+        }
+
+        footer {
+            padding: 80px 10%;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--sub);
+        }
+
+        @media (max-width: 768px) {
+            .section-header { flex-direction: column; gap: 10px; }
+            .modal-wrapper { margin: 80px auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo">MAHIRU OKITA</div>
+        <div style="font-size: 0.85rem; color: var(--sub);">Available for Internships</div>
+    </nav>
+
+    <header>
+        <div class="hero-concept">
+            <div class="concept-dot"></div>
+            <span>Logic & Emotion</span>
+        </div>
+        <h1 class="hero-title">線で考え、まるで伝える。</h1>
+        <p style="color: var(--sub); max-width: 500px;">
+            公立はこだて未来大学でシステム設計を学びながら、人の感情の余白に寄り添う体験を形にするデザイナー兼エンジニア。
+        </p>
+    </header>
+
+    <main>
+        <section id="works" class="fade-in">
+            <div class="section-header">
+                <h2 class="section-title">Selected Works</h2>
+                <span class="section-number">01 / 02</span>
+            </div>
+
+            <div class="project-grid">
+                <div class="project-card" onclick="openModal('nook')">
+                    <div class="project-meta">01 . App Design & Dev</div>
+                    <div>
+                        <h3>nook.</h3>
+                        <p style="font-size: 0.9rem; color: var(--sub)">日常の予定や天気をひとつの「箱庭」へと変えるカレンダーアプリ。</p>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openModal('mogu')">
+                    <div class="project-meta">02 . Web Application</div>
+                    <div>
+                        <h3>mogu</h3>
+                        <p style="font-size: 0.9rem; color: var(--sub)">会話を通じてその日の献立決定を任せられる、思考の負担を減らすサービス。</p>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openModal('dear')">
+                    <div class="project-meta">03 . Product Launch</div>
+                    <div>
+                        <h3>Dear.</h3>
+                        <p style="font-size: 0.9rem; color: var(--sub)">離れて過ごす時間を言葉に預ける、遠距離カップル向けレターアプリ。</p>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openModal('yuen')">
+                    <div class="project-meta">04 . Experience Design</div>
+                    <div>
+                        <h3>湯縁 -YUEN-</h3>
+                        <p style="font-size: 0.9rem; color: var(--sub)">温泉街・湯の川の夜を静かに彩る、足湯と日本酒バーの地域体験設計。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="fade-in">
+            <div class="section-header">
+                <h2 class="section-title">Connect</h2>
+                <span class="section-number">02 / 02</span>
+            </div>
+            <div style="font-size: 1.5rem; max-width: 600px; margin-bottom: 3rem;">
+                新しい挑戦やチーム開発への参加について、いつでもお気軽にご連絡ください。
+            </div>
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                <a href="mailto:noon.okt.s@gmail.com" style="color: var(--text); font-weight: 600;">noon.okt.s@gmail.com</a>
+                <a href="https://github.com/noon61" target="_blank" style="color: var(--sub);">GitHub</a>
+                <a href="https://twitter.com/chamomile_301" target="_blank" style="color: var(--sub);">X (Twitter)</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Mahiru Okita.</div>
+        <div style="font-family: monospace;">Built with Pure HTML / CSS / JS</div>
+    </footer>
+
+    <div id="projectModal" class="modal">
+        <div class="close-btn" onclick="closeModal()">Close &times;</div>
+        <div class="modal-wrapper">
+            <div class="modal-body" id="modalContent">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // 作品データ
+        const projectData = {
+            'nook': {
+                title: 'nook.',
+                tag: 'App Design & Development',
+                summary: '「予定を消化する」という無機質な管理を、自分の世界をのんびり育てる「箱庭」の体験へと昇華。GDGOC JAPAN ハッカソンにて開催地賞・LGTM賞・Gitty賞の3冠を受賞。',
+                role: 'UI/UX設計 / 情報設計 / グラフィックデザイン',
+                stack: 'Figma, Flutter (Dart), Firebase',
+                duration: '1ヶ月 (4人チーム)'
+            },
+            'mogu': {
+                title: 'mogu',
+                tag: 'Web Application / UI UX',
+                summary: '「今日何作ろう？」のしんどい決断をAIとの気軽な会話に委ねるアプリ。ペルソナの徹底した感情抽出と競合調査を経て、条件入力ではなく対話形式で買い物リストまで自動生成する体験を構築し、技育ハッカソン最優秀賞を受賞。',
+                role: 'UI/UX設計 / 情報設計',
+                stack: 'Figma, Flutter, ChatGPT API',
+                duration: '7日間 (3人チーム)'
+            },
+            'dear': {
+                title: 'Dear.',
+                tag: 'iOS App / App Store Released',
+                summary: 'チャットの速度感に疲れた現代のカップルのためのレターアプリ。ユーザーテストでのプロトタイプ評価に基づき、写真投稿機能や摩擦を減らすポップアップを追加。実際にApp Storeにてリリースを達成。',
+                role: 'UIデザイン / フロントエンド開発の一部',
+                stack: 'Figma, Flutter, App Store Connect',
+                duration: '1ヶ月 (2人チーム)'
+            },
+            'yuen': {
+                title: '湯縁 ~YUEN~',
+                tag: 'Service Design / Branding',
+                summary: '函館・湯の川温泉の地域資源と歴史文化（湯倉神社）のリサーチから着想を得た、観光客と地域住民が夜に「癒し」を通じて緩やかにつながる足湯バーの空間・プロモーション提案。Global Campにて最優秀賞を受賞。',
+                role: 'プロジェクトマネジメント / UI UX設計 / Web紹介サイト実装',
+                stack: 'Figma, Flutter, HTML, CSS',
+                duration: '9日間 (4人チーム)'
+            }
+        };
+
+        // モーダルを開く
+        function openModal(id) {
+            const data = projectData[id];
+            const content = `
+                <span style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sub);">${data.tag}</span>
+                <h1>${data.title}</h1>
+                <div class="modal-summary">${data.summary}</div>
+                <div class="modal-grid">
+                    <div class="modal-spec">
+                        <h4>Role</h4>
+                        <p>${data.role}</p>
+                    </div>
+                    <div class="modal-spec">
+                        <h4>Timeline</h4>
+                        <p>${data.duration}</p>
+                    </div>
+                    <div class="modal-spec">
+                        <h4>Tech Stack</h4>
+                        <p>${data.stack}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modalContent').innerHTML = content;
+            
+            const modal = document.getElementById('projectModal');
+            modal.style.display = 'block';
+            setTimeout(() => modal.classList.add('open'), 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        // モーダルを閉じる
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('open');
+            setTimeout(() => modal.style.display = 'none', 400);
+            document.body.style.overflow = 'auto';
+        }
+
+        // スクロールフェードイン効果 (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
