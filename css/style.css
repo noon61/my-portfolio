@@ -182,12 +182,12 @@ header, section {
 /* 年号のボックス */
 .timeline-date-box {
     width: 90px;
-    padding: 15px 0;
+    padding: 8px 0;
     text-align: center;
 }
 
-.left-side .timeline-date-box { margin-left: 20px; text-align: left; }
-.right-side .timeline-date-box { margin-right: 20px; text-align: right; }
+.left-side .timeline-date-box { margin-right: 20px; text-align: right; }
+.right-side .timeline-date-box { margin-left: 20px; text-align: left; }
 
 .t-year {
     font-family: monospace;
@@ -195,6 +195,7 @@ header, section {
     font-size: 1.2rem;
     color: var(--text-main);
     position: relative;
+    margin-top: 8px;
 }
 
 /* カードコンテンツ：Figmaのグリッドになじむミニマルデザイン */
@@ -436,7 +437,7 @@ header, section {
 }
 /* --- SNS LINKS SECTION --- */
 #sns-links {
-    padding: 60px 0 100px 0;
+    padding: 30px 0 50px 0;
     display: flex;
     justify-content: center;
 }
@@ -584,5 +585,144 @@ header, section {
     .about-tags {
         flex-direction: row;
         flex-wrap: wrap;
+    }
+}
+/* --- CARD IMAGE CONTAINER (新しく追加した画像枠) --- */
+.card-img-container {
+    width: 100%;
+    height: 180px;
+    background: #fcfcfc;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden; /* 画像が枠からはみ出た部分をきれいにカットする */
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05); /* うっすら内側に境界線を入れる */
+}
+
+/* カードの中のモックアップ画像自体 */
+.card-mock-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 枠線に合わせて画像を縦横比を保ったまま綺麗にフィットさせる */
+    object-position: center top; /* アプリ画面なので、上基準で切り取る（ヘッダーが見えるように） */
+    transition: transform 0.5s ease;
+}
+
+/* カードをホバーしたときに、中の画像も少しだけズームするおしゃれな演出 */
+.work-card:hover .card-mock-img {
+    transform: scale(1.05);
+}
+/* --- NEWS SECTION --- */
+#news {
+    padding: 100px 0;
+}
+
+.news-container {
+    max-width: 850px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ニュースの1行（横長の線ベースの構造） */
+.news-row {
+    display: flex;
+    align-items: center;
+    padding: 1.8rem 1rem;
+    border-bottom: 1px solid var(--grid-color);
+    text-decoration: none;
+    color: var(--text-main);
+    transition: background-color 0.3s, padding-left 0.3s;
+}
+
+/* 1行目だけ上にも境界線を引いて綺麗に囲う */
+.news-row:first-child {
+    border-top: 1px solid var(--grid-color);
+}
+
+/* ホバーした時に少し左に隙間が空いて、背景がうっすらグレーになる洗練されたインタラクション */
+.news-row:hover {
+    background-color: rgba(245, 245, 245, 0.5);
+    padding-left: 2rem;
+}
+
+/* 日付とバッジのエリア */
+.news-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    width: 240px;
+    min-width: 240px;
+}
+
+.news-date {
+    font-family: monospace;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-sub);
+}
+
+/* 丸みを帯びたバッジ（まるの要素） */
+.news-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.badge-note { background: #e6f9f0; color: #23c175; }
+.badge-x { background: #f0f0f0; color: #111111; }
+.badge-info { background: #eef2ff; color: #3b4b7c; }
+
+/* タイトルと矢印のエリア */
+.news-content {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.news-content h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* 長いテキストは自動で「...」にする */
+}
+
+.news-arrow {
+    font-size: 1.2rem;
+    color: var(--text-sub);
+    transition: transform 0.3s;
+}
+
+/* ホバーした時に右矢印がシュッと右に動く */
+.news-row:hover .news-arrow {
+    transform: translateX(6px);
+    color: var(--text-main);
+}
+
+/* 📱 スマホ対応 */
+@media (max-width: 768px) {
+    .news-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        padding: 1.5rem 0.5rem;
+    }
+    .news-meta {
+        width: 100%;
+        gap: 1rem;
+    }
+    .news-content {
+        width: 100%;
+    }
+    .news-content h3 {
+        white-space: normal; /* スマホでは「...」にせず改行させる */
+    }
+    .news-arrow {
+        display: none; /* スマホでは矢印を非表示にしてスッキリ */
     }
 }
