@@ -435,60 +435,97 @@ header, section {
     .list-item { flex-direction: column; gap: 8px; }
     .work-card { transform: rotate(0deg) !important; margin-top: 0 !important; }
 }
-/* --- SNS LINKS SECTION --- */
+/* --- CONTACT & SNS SECTION STYLE (絶対整列版) --- */
 #sns-links {
-    padding: 30px 0 50px 0;
+    padding: 140px 0 180px 0; /* 上下の余白を少し広げてゆったりさせる */
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 4rem; /* テキストとボタンの間の余白を広げて呼吸させる */
+    border-top: 1px solid var(--grid-color);
 }
 
+.sns-intro {
+    text-align: center;
+}
+
+.contact-lead {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-main);
+    line-height: 2; /* 行間を少し広げてより洗練された印象に */
+    margin-top: 1rem;
+    letter-spacing: 0.03em;
+}
+
+/* ボタンを美しく横一列に並べるコンテナ */
 .sns-container {
     display: flex;
-    gap: 3rem;
+    gap: 3.5rem; /* ★重要：ボタン同士の間隔を広げてグリッドに馴染ませる */
     flex-wrap: wrap;
     justify-content: center;
+    max-width: 1000px;
+    padding: 0 5%;
 }
 
 .sns-item {
     display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    align-items: center; /* ★重要：縦方向の中心を完全に揃える */
+    justify-content: center;
+    gap: 12px; /* まると文字の間の隙間 */
     text-decoration: none;
     color: var(--text-main);
     font-weight: 600;
     font-size: 0.95rem;
-    padding: 8px 16px;
+    padding: 8px 0;
     position: relative;
     transition: opacity 0.3s;
 }
 
-/* 「まる」の初期状態 */
+.sns-item:hover {
+    opacity: 0.8;
+}
+
+/* 「まる」の初期状態（サイズと位置を完璧に固定） */
 .sns-circle {
     width: 6px;
     height: 6px;
     background: var(--text-main);
     border-radius: 50%;
+    display: inline-block; /* 高判定を正確にする */
+    flex-shrink: 0; /* 文字が長くなっても丸が潰れないように固定 */
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s;
 }
 
-/* ホバー時にブランドカラーの「まる」が少し大きくなる */
+/* ホバーした時に「まる」が綺麗に拡大するインタラクション */
 .sns-item:hover .sns-circle {
     transform: scale(1.6);
 }
 
-/* 各SNSのホバー色アクセント */
-.sns-item:hidden { opacity: 0.7; }
-.sns-item:nth-child(1):hover .sns-circle { background: #111111; } /* X */
-.sns-item:nth-child(2):hover .sns-circle { background: #6a6385; } /* GitHub */
-.sns-item:nth-child(3):hover .sns-circle { background: #23c175; } /* noteのブランドグリーン */
+/* 各ボタン独自のホバーカラーアクセント */
+.sns-item:nth-child(1):hover .sns-circle { background: #3b4b7c; } /* Mail */
+.sns-item:nth-child(2):hover .sns-circle { background: #ff4a4a; } /* ReDesigner */
+.sns-item:nth-child(3):hover .sns-circle { background: #111111; } /* X */
+.sns-item:nth-child(4):hover .sns-circle { background: #6a6385; } /* GitHub */
+.sns-item:nth-child(5):hover .sns-circle { background: #23c175; } /* note */
 
 .sns-text {
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
+    line-height: 1; /* ★重要：文字の上下の余計な隙間を消して丸と高さを揃える */
 }
 
+/* 📱 スマホ画面の調整 */
 @media (max-width: 768px) {
+    #sns-links {
+        padding: 100px 0 120px 0;
+        gap: 3rem;
+    }
+    .contact-lead {
+        font-size: 0.9rem;
+        padding: 0 5%;
+    }
     .sns-container {
-        gap: 1.5rem;
+        gap: 1.5rem 2.5rem; /* スマホでも窮屈にならないように */
     }
 }
 /* --- ABOUT ME SECTION --- */
@@ -673,6 +710,7 @@ header, section {
 .badge-note { background: #e6f9f0; color: #23c175; }
 .badge-x { background: #f0f0f0; color: #111111; }
 .badge-info { background: #eef2ff; color: #3b4b7c; }
+.badge-works { background: #ffeef4; color: #c98696; }
 
 /* タイトルと矢印のエリア */
 .news-content {
